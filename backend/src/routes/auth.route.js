@@ -1,0 +1,28 @@
+import express from "express";
+import { register, login, updateProfile, logout, checkAuth, deleteSrJruser, forgotpassword, resetpassword } from "../controllers/authController.js";
+import { protectroute } from "../middleware/auth.middleware.js";
+
+const authRouter = express.Router();
+
+// Register route
+authRouter.post("/register", register);
+
+// Login route
+authRouter.post("/login", login);
+
+// Logout route
+authRouter.post("/logout", logout);
+
+// Profile route
+authRouter.get("/check", protectroute, checkAuth);
+
+
+authRouter.delete("/delete", deleteSrJruser);
+
+// Update profile route
+authRouter.put("/update", protectroute, updateProfile);
+
+authRouter.post("/forgotpassword", forgotpassword);
+authRouter.post("/resetpassword", resetpassword);
+
+export default authRouter;
